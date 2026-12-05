@@ -144,3 +144,12 @@ virtuwise.com is a Bear blog. Each post is already at `https://virtuwise.com/<sl
 - [ ] Only then move DNS for virtuwise.com and update `url`. See [Custom domain later](#custom-domain-later).
 
 Replace the placeholder copy in `_pages/about.md` as part of the same pass. The one-line under the name on the home page is `subtitle` in `_config.yml`.
+
+## Migrating another post from Bear
+
+The five newest posts are already in `_posts`. Bring the rest over the same way. Bear can also export every post as CSV from **Settings**, which saves copying each page by hand. The file rules stay the same either way.
+
+1. Take the slug from the virtuwise.com path and the date from the post. Save `_posts/YYYY-MM-DD-<slug>.md`. The filename slug has to match the old path so `permalink: /:title/` keeps the URL.
+2. Front matter needs the exact `title`, the original `date`, a `description` taken from the opening line, any Bear `tags`, and `canonical_url` set to the full virtuwise.com URL. `{% seo %}` already turns `canonical_url` into the canonical link, so search engines keep pointing at the original while both sites are live.
+3. Convert the body to Markdown without changing the wording. Keep headings, links, lists, and quotes. Turn an embed into a link to the same address. If the post has images, save them under `assets/images/posts/<slug>/` and point the Markdown at those files, with alt text.
+4. Do not paste the attribution line into the post. The post layout adds “Originally published on virtuwise.com” when `canonical_url` is set, and links it at the original.

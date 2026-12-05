@@ -266,6 +266,24 @@ main {
   margin-inline: 0.4rem;
 }
 
+.source-note {
+  margin: 2.75rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.source-note a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.source-note a:hover {
+  color: var(--text);
+}
+
 .entry-header {
   margin-bottom: 2.4rem;
 }
