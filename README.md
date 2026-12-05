@@ -2,7 +2,9 @@
 
 Personal site for Angelo Luciani, published at <https://vclouder.github.io>. Posts that are on [virtuwise.com](https://virtuwise.com/) today are not in this repo yet. See [Moving posts from virtuwise.com](#moving-posts-from-virtuwisecom) when you are ready to bring them over.
 
-The theme is [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) (`minimal-mistakes-jekyll`), used as a gem so a theme update is a Bundler bump rather than a copy of the theme into this repo. Colors, the author blurb, and the nav are set in `_config.yml` and `_data/navigation.yml`. To change a layout, copy that file from the gem into the same path here. Jekyll uses the local file.
+The design is a small theme in this repo: `_layouts`, `_includes`, and `assets/css/main.scss`. Text is [Inter](https://rsms.me/inter/). Code is [Geist Mono](https://vercel.com/font). Both are self-hosted from `assets/fonts` under the SIL Open Font License. The palette is near-black on white, with a quiet blue for links in body text, and a dark mode that follows the system until someone uses the header toggle. There is no theme gem.
+
+Colors and type are the CSS variables at the top of `assets/css/main.scss`. Header links are `nav` in `_config.yml`. Footer links are `footer_links` in the same file. Layout changes are edits to the files under `_layouts` and `_includes`. The only JavaScript is `assets/js/theme.js`, which stores the light or dark choice.
 
 There is no `LICENSE` file. The posts and pages are Angelo's writing, and this repository does not grant a license to reuse them.
 
@@ -44,25 +46,20 @@ categories:
   - Notes
 tags:
   - agents
-description: "One or two sentences for the meta description and social cards."
-header:
-  teaser: /assets/images/my-post.svg
-  # image: /assets/images/my-post-wide.jpg
+description: "One or two sentences for the meta description and the home page."
 ---
 
-First paragraph. This becomes the excerpt on the home page.
+First paragraph. If you leave `description` blank, this is shortened onto the home page.
 ```
 
 | Field | Role |
 | --- | --- |
 | `title` | Headline. |
-| `date` | Sort order and the feed. Include a time and offset. The site timezone is UTC. |
-| `categories`, `tags` | Linked from the post. Archive pages are `/categories/` and `/tags/`. |
-| `description` | Meta description. Falls back to the excerpt, then the site description. |
-| `header.teaser` | Optional listing image. Put the file in `assets/images/`. |
-| `header.image` | Optional wide header on the post page. |
+| `date` | Sort order, the byline, and the feed. Include a time and offset. The site timezone is UTC. |
+| `categories`, `tags` | Shown next to the date. They are not part of the URL. |
+| `description` | Meta description, and the line under the title on the home page. |
 
-You do not need to set `layout`. Defaults in `_config.yml` use the `single` layout, show the author sidebar and reading time, and leave comments and share buttons off. Set `share: true` on a post to turn share links on for that post.
+You do not need to set `layout`. Posts use `post`. Other pages use `page`. The theme does not render hero images. A Markdown image in the body is still shown at the column width. Put files in `assets/` when a post needs one.
 
 `_posts/2026-12-05-welcome.md` is a working example. Delete it when you no longer need it.
 
@@ -103,11 +100,7 @@ A one-off permalink on a single post overrides the site-wide style. Prefer the f
 1. Open a pull request. The CI workflow builds the site and runs `html-proofer`.
 2. Merge to `main`. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds with the committed `Gemfile.lock`, uploads the site, and deploys it with GitHub's Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
 
-Before the first deploy, set the publishing source once:
-
-**Settings → Pages → Build and deployment → Source → GitHub Actions**
-
-Until that is set, pushes to `main` will not publish. After it is set, the workflow creates the `github-pages` environment and the site is served at <https://vclouder.github.io>.
+This repo already publishes with GitHub Actions. Leave **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. Pushes to `main` deploy to <https://vclouder.github.io>.
 
 Dependabot opens weekly pull requests for Ruby gems and GitHub Actions. Merge those the same way.
 
@@ -144,10 +137,10 @@ virtuwise.com is a Bear blog. Each post is already at `https://virtuwise.com/<sl
 - [ ] For each post, add `_posts/YYYY-MM-DD-<existing-slug>.md`. Use the original publish date. Use the slug from the current URL, unchanged.
 - [ ] Copy the title and body into the front matter and Markdown. Bear's export may be HTML. Convert it to Markdown and fix headings, code fences, and images.
 - [ ] Set `description` to the old summary or the first paragraph. Add `tags` and `categories` you want on the new site. They do not change the URL.
-- [ ] Save images under `assets/images/` and point `header.teaser`, `header.image`, and inline images at those files. Do not leave hotlinks to the old host if you can help it.
+- [ ] If a post has figures, put the files in `assets/` and embed them in the Markdown. This theme does not add hero images. Do not leave hotlinks to the old host if you can help it.
 - [ ] If a slug cannot be kept (characters Jekyll strips, or a title you want to change), set the new filename and add `redirect_from` with the old path. See [URLs, and keeping old ones](#urls-and-keeping-old-ones).
 - [ ] Run `bundle exec jekyll build` and `bundle exec htmlproofer ./_site --disable-external`. Open a few old paths locally and confirm they match.
 - [ ] Merge, then spot-check the same paths on `https://vclouder.github.io/<slug>/`.
 - [ ] Only then move DNS for virtuwise.com and update `url`. See [Custom domain later](#custom-domain-later).
 
-Replace the placeholder copy in `_pages/about.md` and `author.bio` in `_config.yml` as part of the same pass.
+Replace the placeholder copy in `_pages/about.md` as part of the same pass. The one-line under the name on the home page is `subtitle` in `_config.yml`.

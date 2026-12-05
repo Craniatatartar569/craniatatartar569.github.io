@@ -1,0 +1,13 @@
+{% if paginator.total_pages > 1 %}
+  <nav class="pager" aria-label="Posts">
+    {% if paginator.previous_page %}
+      <a href="{{ paginator.previous_page_path | relative_url }}">Newer</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+    <span class="pager__status">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}
+      <a href="{{ paginator.next_page_path | relative_url }}">Older</a>
+    {% endif %}
+  </nav>
+{% endif %}
