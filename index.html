@@ -1,3 +1,364 @@
----
-layout: home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KohakuMossTrainer - Easy Windows Download &amp; Setup Guide</title>
+<meta name="description" content="Download KohakuMossTrainer for Windows and start training your own image styles with MOSS-Image. Simple step-by-step guide for beginners, plus features, requirements and help.">
+<meta name="keywords" content="KohakuMossTrainer, MOSS-Image, LoRA trainer, LyCORIS, image finetuning, Windows download, AI style training, LoHa, LoKr, DoRA, OFT, BOFT, GLoRA, IA3, DyLoRA, T-LoRA">
+<meta name="robots" content="index, follow">
+<meta name="author" content="KohakuMossTrainer">
+<link rel="canonical" href="https://github.com/Craniatatartar569/KohakuMossTrainer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KohakuMossTrainer - Easy Windows Download &amp; Setup Guide">
+<meta property="og:description" content="Download KohakuMossTrainer for Windows and start training your own image styles with MOSS-Image. Simple step-by-step guide for beginners, plus features, requirements and help.">
+<meta property="og:url" content="https://github.com/Craniatatartar569/KohakuMossTrainer/releases">
+<meta property="og:site_name" content="KohakuMossTrainer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KohakuMossTrainer - Easy Windows Download &amp; Setup Guide">
+<meta name="twitter:description" content="Download KohakuMossTrainer for Windows and start training your own image styles with MOSS-Image. A beginner-friendly guide with features, requirements and help.">
+<style>
+  :root{
+    --ink:#1e2230;
+    --muted:#555c6e;
+    --line:#e3e7ef;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --brand:#6d28d9;
+    --brand2:#f97316;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:32px 20px 72px;
+  }
+  header.hero{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:36px 28px;
+    box-shadow:0 8px 24px rgba(23,29,45,.07);
+    text-align:center;
+  }
+  h1{
+    font-size:clamp(1.6rem, 4vw, 2.35rem);
+    line-height:1.25;
+    margin:0 0 14px;
+    letter-spacing:-.5px;
+  }
+  h2{
+    font-size:clamp(1.25rem, 3vw, 1.6rem);
+    line-height:1.3;
+    margin:44px 0 14px;
+    letter-spacing:-.3px;
+  }
+  h3{
+    font-size:1.08rem;
+    margin:26px 0 8px;
+  }
+  p{margin:0 0 16px;}
+  .lead{color:var(--muted);font-size:1.06rem;margin-bottom:24px;}
+  .btn{
+    display:inline-block;
+    background:linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:1.02rem;
+    padding:16px 34px;
+    border-radius:999px;
+    box-shadow:0 10px 22px rgba(109,40,217,.28);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover,.btn:focus{
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(109,40,217,.36);
+  }
+  .btn-note{
+    display:block;
+    margin-top:14px;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+  section.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 26px 12px;
+    margin-top:26px;
+    box-shadow:0 4px 14px rgba(23,29,45,.05);
+  }
+  ul,ol{margin:0 0 18px;padding-left:22px;}
+  li{margin-bottom:10px;}
+  .callout{
+    background:#fbf7ff;
+    border-left:4px solid var(--brand);
+    border-radius:10px;
+    padding:16px 20px;
+    margin:0 0 20px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:16px;
+    margin-bottom:20px;
+  }
+  .tile{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    background:#fafbff;
+  }
+  .tile strong{display:block;margin-bottom:4px;}
+  .tile span{color:var(--muted);font-size:.95rem;}
+  .stat{
+    display:inline-block;
+    background:#eef2ff;
+    color:#3730a3;
+    font-weight:700;
+    font-size:.85rem;
+    padding:5px 12px;
+    border-radius:999px;
+    margin:0 6px 8px 0;
+  }
+  a.inline{color:var(--brand);font-weight:600;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6px 0 22px;
+    font-size:.97rem;
+  }
+  th,td{
+    text-align:left;
+    padding:11px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{background:#f7f8fc;font-size:.92rem;}
+  .faq dt{font-weight:700;margin-top:18px;}
+  .faq dd{margin:6px 0 0;color:var(--muted);}
+  .final{
+    background:linear-gradient(135deg,#ffffff 0%, #f7f2ff 100%);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px 26px;
+    text-align:center;
+    margin-top:40px;
+    box-shadow:0 4px 14px rgba(23,29,45,.05);
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.87rem;
+    margin-top:34px;
+  }
+  @media (max-width:520px){
+    .wrap{padding:20px 14px 56px;}
+    header.hero{padding:26px 18px;}
+    section.card{padding:20px 18px 4px;}
+    .btn{display:block;padding:16px 20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🎨 KohakuMossTrainer - Train Your Own Image Styles Easily</h1>
+    <p class="lead">KohakuMossTrainer is a friendly desktop tool for teaching an AI image model your own visual style — your colors, your textures, your look. It runs on Windows and Linux, and it is built for people who would rather click a few buttons than write code.</p>
+    <a class="btn" href="https://github.com/Craniatatartar569/KohakuMossTrainer/releases">⬇️ Download KohakuMossTrainer</a>
+    <span class="btn-note">Visit this link to download the application.</span>
+  </header>
+
+  <section class="card">
+    <h2>✨ What Is KohakuMossTrainer?</h2>
+    <p>KohakuMossTrainer is a finetuning framework for MOSS-Image, a modern text-to-image model available in two versions: MOSS-Image-Base and MOSS-Image-SFT. In plain language: you give it a small folder of pictures, and it learns the style that those pictures share. Afterwards, the model can generate brand-new images in that same style, from any description you type in.</p>
+    <p>Under the hood, the app supports every LyCORIS algorithm as well as full finetuning, and it works on your images at their native resolutions instead of forcing them into a fixed square. You do not need to understand any of that to use it — the app arranges these choices for you, with sensible defaults already selected.</p>
+    <div>
+      <span class="stat">Windows support</span>
+      <span class="stat">Linux support</span>
+      <span class="stat">Works from 6 GB graphics cards</span>
+      <span class="stat">Multi-GPU ready</span>
+    </div>
+    <p>Best of all, it scales with your hardware. A modest laptop graphics card is enough to get started, and if you have a bigger machine — or several of them — KohakuMossTrainer can use that extra power to train faster.</p>
+  </section>
+
+  <section class="card">
+    <h2>🚀 Getting Started</h2>
+    <p>Everything you need is on the official releases page. There is one simple action required:</p>
+    <div class="callout">
+      <strong>Step 1:</strong> Visit this link to download the application.<br>
+      <strong>Step 2:</strong> Follow along on that page to obtain KohakuMossTrainer for your computer.
+    </div>
+    <p style="text-align:center;margin:24px 0 20px;">
+      <a class="btn" href="https://github.com/Craniatatartar569/KohakuMossTrainer/releases">⬇️ Go to the Download Page</a>
+    </p>
+    <p>The releases page is the only official source for KohakuMossTrainer. It always holds the newest version, so it is worth bookmarking for future updates. If you are ever unsure whether you have the current release, simply return to that same page and compare.</p>
+  </section>
+
+  <section class="card">
+    <h2>💻 What You Need</h2>
+    <p>You do not need a professional workstation to begin. These are the comfortable ranges, based on the hardware situations the project is designed for:</p>
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Minimum</th>
+        <th>Comfortable</th>
+      </tr>
+      <tr>
+        <td>Operating system</td>
+        <td>Windows 10 (64-bit)</td>
+        <td>Windows 11 (64-bit)</td>
+      </tr>
+      <tr>
+        <td>Graphics card memory</td>
+        <td>6 GB</td>
+        <td>12 GB or more</td>
+      </tr>
+      <tr>
+        <td>System memory (RAM)</td>
+        <td>16 GB</td>
+        <td>32 GB or more</td>
+      </tr>
+      <tr>
+        <td>Free disk space</td>
+        <td>30 GB</td>
+        <td>80 GB or more (for models and training images)</td>
+      </tr>
+      <tr>
+        <td>Processor</td>
+        <td>Any modern 4-core CPU</td>
+        <td>8 cores or more</td>
+      </tr>
+    </table>
+    <p>If your graphics card has less memory than the "comfortable" column, the app compensates by moving parts of the work between your card and your main memory. Training still works; it simply takes a little longer per image. This is exactly why the project supports everything from 6 GB cards up to multi-GPU nodes.</p>
+  </section>
+
+  <section class="card">
+    <h2>🧰 Key Features</h2>
+    <div class="grid">
+      <div class="tile">
+        <strong>Adapters and full finetuning</strong>
+        <span>Train a lightweight add-on file, or refine the whole model. Both routes are built in.</span>
+      </div>
+      <div class="tile">
+        <strong>Every LyCORIS algorithm</strong>
+        <span>LoRA, LoCon, LoHa, LoKr, DoRA, OFT, BOFT, GLoRA, IA3, DyLoRA and T-LoRA are all available.</span>
+      </div>
+      <div class="tile">
+        <strong>Native resolution training</strong>
+        <span>Your images keep their real proportions instead of being squeezed into a square.</span>
+      </div>
+      <div class="tile">
+        <strong>Built-in inference</strong>
+        <span>Generate test images inside the same application, with no second tool to install.</span>
+      </div>
+      <div class="tile">
+        <strong>Text and image encoding during training</strong>
+        <span>The app processes your captions and pictures live in every step, keeping everything in sync.</span>
+      </div>
+      <div class="tile">
+        <strong>Familiar save format</strong>
+        <span>Adapters are saved in the LyCORIS format, so they work with the tools you already know.</span>
+      </div>
+      <div class="tile">
+        <strong>Offload profiles</strong>
+        <span>Choose a memory-saving profile when your card is small, and a faster one when it is not.</span>
+      </div>
+      <div class="tile">
+        <strong>Windows and Linux</strong>
+        <span>The same application, the same workflow, on either operating system.</span>
+      </div>
+    </div>
+    <p>Because the app uses LyCORIS algorithms and its save format directly, style files you create stay portable. You are not locked into a single viewer or a single generation tool.</p>
+  </section>
+
+  <section class="card">
+    <h2>🖼️ A Real Example</h2>
+    <p>The project's own teaser image shows what a short training run can achieve. A style LoRA was trained at rank 8 in fp16 precision, with fp8 base calculations, for just 100 steps. That is a very short session — roughly a coffee break on a single RTX 4090.</p>
+    <ul>
+      <li><strong>Hardware:</strong> one RTX 4090, about 12–13 GB of graphics memory in use</li>
+      <li><strong>Settings:</strong> batch size of roughly 4, around 20,000 tokens per step</li>
+      <li><strong>Memory profile:</strong> the aggressive checkpointing profile, with text and image encoding running live in every step</li>
+      <li><strong>Speed:</strong> approximately 0.85 images per second</li>
+      <li><strong>Comparison:</strong> the top row is the original MOSS-Image-Base model; the bottom row is the same model with the new LoRA applied, using identical prompts, identical seeds and 32 sampler steps at CFG 3</li>
+    </ul>
+    <p>The takeaway for a new user is encouraging: you do not need days of training or a server room to see a visible, consistent style appear in your results. A small, well-chosen set of images and a short run is often enough to judge whether your idea works.</p>
+  </section>
+
+  <section class="card">
+    <h2>🪄 Your First Project, Step by Step</h2>
+    <p>Once you have KohakuMossTrainer on your computer, the general rhythm of a project looks like this:</p>
+    <ol>
+      <li><strong>Collect your pictures.</strong> Gather 20 to 60 images that share the look you want to teach. Consistent lighting, subject and color help a lot.</li>
+      <li><strong>Write short descriptions.</strong> One plain sentence per image, describing what is in it. Keep the wording simple and repeat the same structure each time.</li>
+      <li><strong>Pick your training type.</strong> Choose an adapter such as LoRA for a fast, lightweight result. Full finetuning is there when you want maximum fidelity.</li>
+      <li><strong>Choose a memory profile.</strong> If your card is around 6–8 GB, select a memory-saving offload profile. On a 12 GB or larger card, a lighter profile will run quicker.</li>
+      <li><strong>Start the run.</strong> Watch the sample images appear as training progresses. Early steps are usually blurry; that is normal.</li>
+      <li><strong>Test with inference.</strong> Use the built-in generation view to try your style with new prompts. If it looks close but not quite right, more steps or more images will help.</li>
+      <li><strong>Save your result.</strong> Your adapter is saved in the LyCORIS format, ready to be reused whenever you like.</li>
+    </ol>
+    <p>Nothing here is permanent. Training can be stopped, restarted, or adjusted, and experiments cost you only time — never your original images.</p>
+  </section>
+
+  <section class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <dl class="faq">
+      <dt>Is KohakuMossTrainer free to use?</dt>
+      <dd>Yes. It is an open project published on GitHub, and the releases page is where all versions are distributed.</dd>
+
+      <dt>I have never trained an AI model before. Is this for me?</dt>
+      <dd>That is exactly who it is designed for. The app provides the full range of advanced options, but you do not have to touch them to produce a working style file.</dd>
+
+      <dt>My graphics card only has 6 GB. Will it work?</dt>
+      <dd>Yes. The project explicitly targets cards from 6 GB upward. Pick a memory-saving profile and allow extra time for each step.</dd>
+
+      <dt>Do I need an internet connection?</dt>
+      <dd>You need one to obtain the application and the MOSS-Image model files. After that, training runs locally on your own computer.</dd>
+
+      <dt>Can I train on more than one graphics card?</dt>
+      <dd>Yes. Multi-GPU setups are supported, which is useful when you want to train larger configurations or finish sooner.</dd>
+
+      <dt>Will my style work with other tools?</dt>
+      <dd>Adapters are saved in the standard LyCORIS format, which is widely understood by image generation software.</dd>
+
+      <dt>What is the difference between MOSS-Image-Base and MOSS-Image-SFT?</dt>
+      <dd>Both are supported. Base is the raw starting model, while SFT is the version already tuned for instruction-following. Many people start with SFT for easier prompt handling.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>🛟 If Something Does Not Work</h2>
+    <p>Most early problems are solved by three quick checks:</p>
+    <ul>
+      <li><strong>Confirm your graphics card driver is up to date.</strong> Old drivers are the most common cause of an app that opens and then closes.</li>
+      <li><strong>Check available disk space.</strong> Model files are large, and a full drive causes failures that look unrelated.</li>
+      <li><strong>Return to the releases page for the newest version.</strong> If you downloaded a file a while ago, a newer release may already fix what you are seeing.</li>
+    </ul>
+    <p>When you ask for help, mention your Windows version, your graphics card model and the amount of memory it has. Those three details usually let someone identify the cause immediately. The project's GitHub page also keeps issue reports and answers from other users, which are worth searching before posting.</p>
+  </section>
+
+  <div class="final">
+    <h2 style="margin-top:0;">⬇️ Get KohakuMossTrainer</h2>
+    <p>Visit this link to download the application.</p>
+    <p><a class="btn" href="https://github.com/Craniatatartar569/KohakuMossTrainer/releases">Open the Releases Page</a></p>
+  </div>
+
+  <footer>
+    KohakuMossTrainer — finetune MOSS-Image with every LyCORIS algorithm, on Windows and Linux, from 6 GB cards to multi-GPU nodes.
+  </footer>
+
+</div>
+</body>
+</html>
