@@ -1,0 +1,135 @@
+# Site identity. `url` has no trailing slash. `baseurl` stays empty because
+# this is a user site (https://vclouder.github.io), not a project site.
+title: "Angelo Luciani"
+subtitle: "Developer relations, community, and agentic AI"
+name: "Angelo Luciani"
+description: "Angelo Luciani writes about developer relations, community-led growth, and agentic AI."
+url: "https://vclouder.github.io"
+baseurl: ""
+repository: "vclouder/vclouder.github.io"
+locale: "en-US"
+lang: "en-US"
+timezone: "Etc/UTC"
+title_separator: "-"
+
+theme: minimal-mistakes-jekyll
+minimal_mistakes_skin: "default"
+words_per_minute: 200
+enable_copy_code_button: true
+
+# Stable paths for the move from virtuwise.com. Bear publishes each post at
+# /<slug>/ with no date and no category. `:title` is that slug (the filename
+# after the date). Changing a post's date or categories does not change its URL.
+permalink: /:title/
+
+# jekyll-seo-tag is installed so description, url, author, twitter, and social
+# stay in the shape that plugin expects. Minimal Mistakes renders the canonical,
+# Open Graph, and Twitter Card tags itself via its seo.html include. Do not add
+# a {% seo %} tag to a layout; that would duplicate those tags.
+author:
+  name: "Angelo Luciani"
+  # Placeholder. Replace this with a sentence in your own words.
+  bio: "Placeholder — edit this. Developer relations and community-led growth, with a focus on agentic AI."
+  links:
+    - label: "X"
+      icon: "fab fa-fw fa-square-x-twitter"
+      url: "https://x.com/vClouder"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/vclouder"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/angelo-luciani-55783837a/"
+
+twitter:
+  username: "vClouder"
+
+social:
+  type: Person
+  name: "Angelo Luciani"
+  links:
+    - "https://x.com/vClouder"
+    - "https://github.com/vclouder"
+    - "https://www.linkedin.com/in/angelo-luciani-55783837a/"
+
+footer:
+  links:
+    - label: "X"
+      icon: "fab fa-fw fa-square-x-twitter"
+      url: "https://x.com/vClouder"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/vclouder"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/angelo-luciani-55783837a/"
+  since: "2026"
+
+markdown: kramdown
+highlighter: rouge
+excerpt_separator: "\n\n"
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+sass:
+  style: compressed
+  quiet_deps: true
+  silence_deprecations:
+    - import
+
+plugins:
+  - jekyll-feed
+  - jekyll-include-cache
+  - jekyll-paginate
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+paginate: 10
+paginate_path: "/page:num/"
+
+# Liquid archives: one page per taxonomy, with links like /tags/#welcome.
+# The pages live in _pages and must keep these paths or post links 404.
+category_archive:
+  type: liquid
+  path: /categories/
+tag_archive:
+  type: liquid
+  path: /tags/
+
+include:
+  - _pages
+
+exclude:
+  - .bundle
+  - .github
+  - .jekyll-cache
+  - .ruby-version
+  - .sass-cache
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      comments: false
+      share: false
+      related: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
