@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <ul class="social">
+      {% for link in site.footer_links %}
+        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="colophon">© {{ site.time | date: "%Y" }} {{ site.author.name }}</p>
+  </div>
+</footer>
