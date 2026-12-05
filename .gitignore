@@ -1,0 +1,19 @@
+# Jekyll
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.asset-cache/
+
+# Bundler
+.bundle/
+vendor/
+
+# Ruby
+*.gem
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
